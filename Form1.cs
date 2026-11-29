@@ -1,4 +1,6 @@
+using Microsoft.VisualBasic.Devices;
 using System.Diagnostics;
+using System.Media;
 using System.Windows.Forms.VisualStyles;
 
 namespace FlappyBird
@@ -12,17 +14,33 @@ namespace FlappyBird
         private int velocity = 0;
         private int highScore = 0;
         private int score = 0;
+        private int secondsElapsed = 0;
         private bool isPlaying = false;
+        private readonly Image yellowBirdDownflap = Properties.Resources.yellowbird_downflap;
+        private readonly Image yellowBirdMidflap = Properties.Resources.yellowbird_midflap;
+        private readonly Image yellowBirdUpflap = Properties.Resources.yellowbird_upflap;
+        SoundPlayer wingFlap = new SoundPlayer(Properties.Resources.wing);
+        SoundPlayer point = new SoundPlayer(Properties.Resources.point);
+        SoundPlayer hit = new SoundPlayer(Properties.Resources.hit);
         public Form1()
         {
             InitializeComponent();
+            Bird.Image = yellowBirdMidflap;
             this.KeyPreview = true;
             this.KeyDown += PlayerController;
+            if(File.Exists("highscore.txt"))
+            {
+                string highScoreText = File.ReadAllText("highscore.txt");
+                if (int.TryParse(highScoreText, out int parsedHighScore))
+                {
+                    highScore = parsedHighScore;
+                }
+            }
         }
         private void SetupTimer()
         {
             timer = new System.Windows.Forms.Timer();
-            timer.Interval = 20; // Set the interval to 1000 milliseconds (1 second)
+            timer.Interval = 20; // Set the interval to 20 milliseconds (50 FPS)
             timer.Tick += Timer_Tick;
             timer.Start();
         }
@@ -32,22 +50,28 @@ namespace FlappyBird
             Debug.WriteLine("Velocity: " + velocity);
             Bird.Top += (int)velocity;
         }
+        private async void PlaySoundAsync(SoundPlayer soundPlayer)
+        {
+            await Task.Run(() => soundPlayer.Play());
+        }
         private void Collision()
         {
-            if (Bird.Bounds.IntersectsWith(pipeDown.Bounds) || Bird.Bounds.IntersectsWith(pipeUp.Bounds) || Bird.Top < 0 || Bird.Bottom > this.ClientSize.Height)
+            if (Bird.Bounds.IntersectsWith(pipeDown.Bounds) || Bird.Bounds.IntersectsWith(pipeUp.Bounds) || Bird.Top < -20 || Bird.Bottom > this.ClientSize.Height)
             {
+                PlaySoundAsync(hit);
                 timer.Stop();
-                score = 0;
-                isPlaying = false;
-                pipeUp.Left = this.Width;
-                pipeDown.Left = this.Width;
-                Bird.Left = 0;
-                MessageBox.Show("Game Over! Your score: " + score.ToString(), "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 if (score > highScore)
                 {
                     highScore = score;
                     File.WriteAllText("highscore.txt", highScore.ToString());
                 }
+                isPlaying = false;
+                pipeUp.Left = this.Width;
+                pipeDown.Left = this.Width;
+                Bird.Left = 42;
+                Bird.Top = 163;
+                MessageBox.Show("Game Over! Your score: " + score.ToString(), "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                score = 0;
             }
         }
         private void ScoreCalculation()
@@ -56,6 +80,7 @@ namespace FlappyBird
             {
                 score++;
                 pipeDown.Tag = "scored";
+                PlaySoundAsync(point);
             }
             scoreText.Text = "Score: " + score.ToString();
         }
@@ -70,6 +95,8 @@ namespace FlappyBird
                     pipeDown.Tag = "not scored";
                 }
                 velocity = -jumpHeight;
+
+                PlaySoundAsync(wingFlap);
             }
         }
         private void ResetPipes()
@@ -93,8 +120,29 @@ namespace FlappyBird
                 pipeDown.Tag = "not scored";
             }
         }
+        private void UpdateBirdImage()
+        {
+            if (ReferenceEquals(Bird.Image, yellowBirdDownflap))
+            {
+                Bird.Image = yellowBirdMidflap;
+            }
+            else if (ReferenceEquals(Bird.Image, yellowBirdMidflap))
+            {
+                Bird.Image = yellowBirdUpflap;
+            }
+            else
+            {
+                Bird.Image = yellowBirdDownflap;
+            }
+        }
         private void Timer_Tick(object sender, EventArgs e)
         {
+            secondsElapsed++;
+            if(secondsElapsed == 15) // 15 ticks * 20 ms = 300 ms
+            {
+                UpdateBirdImage();
+                secondsElapsed = 0;
+            }
             pipeDown.Left -= 5; // Move the picture box to the left by 5 pixels
             pipeUp.Left -= 5; // Move the picture box to the left by 5 pixels
             ResetPipes();
