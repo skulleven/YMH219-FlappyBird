@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Windows.Forms.VisualStyles;
 
 namespace FlappyBird
@@ -6,10 +7,15 @@ namespace FlappyBird
     {
         private System.Windows.Forms.Timer timer;
         private const int margin = 100;
+        private const float gravity = 1f;
+        private const int jumpHeight = 10;
+        private int velocity = 0;
         public Form1()
         {
             InitializeComponent();
             SetupTimer();
+            this.KeyPreview = true;
+            this.KeyDown += PlayerController;
         }
         private void SetupTimer()
         {
@@ -17,6 +23,19 @@ namespace FlappyBird
             timer.Interval = 20; // Set the interval to 1000 milliseconds (1 second)
             timer.Tick += Timer_Tick;
             timer.Start();
+        }
+        private void Gravity()
+        {
+            velocity += (int)(gravity * (timer.Interval / 20f));
+            Debug.WriteLine("Velocity: " + velocity);
+            Bird.Top += (int)velocity;
+        }
+        private void PlayerController(object sender, KeyEventArgs e)
+        {   
+            if (e.KeyCode == Keys.Space)
+            {
+                velocity = -jumpHeight;
+            }
         }
         private void ResetPipes()
         {
@@ -43,6 +62,8 @@ namespace FlappyBird
             pipeDown.Left -= 5; // Move the picture box to the left by 5 pixels
             pipeUp.Left -= 5; // Move the picture box to the left by 5 pixels
             ResetPipes();
+            Gravity();
+            Debug.WriteLine("Velocity: " + velocity);
         }
     }
 }
