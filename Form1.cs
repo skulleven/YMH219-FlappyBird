@@ -15,10 +15,22 @@ namespace FlappyBird
             timer.Tick += Timer_Tick;
             timer.Start();
         }
+        private void ResetPipes()
+        {
+            if(pipeDown.Location.X <= pipeDown.Width -150)
+            {
+                pipeDown.Left = this.Width;
+            }
+            if(pipeUp.Location.X <= pipeUp.Width -150)
+            {
+                pipeUp.Left = this.Width;
+            }
+        }
         private void Timer_Tick(object sender, EventArgs e)
         {
             pipeDown.Left -= 5; // Move the picture box to the left by 5 pixels
             pipeUp.Left -= 5; // Move the picture box to the left by 5 pixels
+            ResetPipes();
         }
     }
 }
