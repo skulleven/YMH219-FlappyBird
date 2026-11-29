@@ -72,6 +72,7 @@ namespace FlappyBird
                 Bird.Top = 163;
                 MessageBox.Show("Game Over! Your score: " + score.ToString(), "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 score = 0;
+                scoreText.Text = "Press Space to Start";
             }
         }
         private void ScoreCalculation()

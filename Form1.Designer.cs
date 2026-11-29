@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             pipeDown = new PictureBox();
             pipeUp = new PictureBox();
             Bird = new PictureBox();
@@ -39,6 +40,7 @@
             // 
             // pipeDown
             // 
+            pipeDown.BackColor = Color.Transparent;
             pipeDown.Image = Properties.Resources.pipe_green;
             pipeDown.Location = new Point(747, 242);
             pipeDown.Name = "pipeDown";
@@ -48,6 +50,7 @@
             // 
             // pipeUp
             // 
+            pipeUp.BackColor = Color.Transparent;
             pipeUp.Image = Properties.Resources.pipe_green_top;
             pipeUp.InitialImage = Properties.Resources.pipe_green;
             pipeUp.Location = new Point(747, -192);
@@ -58,8 +61,9 @@
             // 
             // Bird
             // 
+            Bird.BackColor = Color.Transparent;
             Bird.Image = Properties.Resources.yellowbird_midflap;
-            Bird.Location = new Point(42, 163);
+            Bird.Location = new Point(36, 166);
             Bird.Name = "Bird";
             Bird.Size = new Size(36, 27);
             Bird.TabIndex = 2;
@@ -78,13 +82,16 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.Control;
+            BackgroundImage = Properties.Resources.background_day;
             ClientSize = new Size(800, 450);
             Controls.Add(scoreText);
             Controls.Add(Bird);
             Controls.Add(pipeUp);
             Controls.Add(pipeDown);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "Form1";
-            Text = "Form1";
+            Text = "Flappy Bird";
             ((System.ComponentModel.ISupportInitialize)pipeDown).EndInit();
             ((System.ComponentModel.ISupportInitialize)pipeUp).EndInit();
             ((System.ComponentModel.ISupportInitialize)Bird).EndInit();
