@@ -70,9 +70,9 @@
             scoreText.AutoSize = true;
             scoreText.Location = new Point(12, 426);
             scoreText.Name = "scoreText";
-            scoreText.Size = new Size(38, 15);
+            scoreText.Size = new Size(109, 15);
             scoreText.TabIndex = 3;
-            scoreText.Text = "label1";
+            scoreText.Text = "Press Space to Start";
             // 
             // Form1
             // 

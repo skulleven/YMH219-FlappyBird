@@ -10,11 +10,12 @@ namespace FlappyBird
         private const float gravity = 1f;
         private const int jumpHeight = 10;
         private int velocity = 0;
+        private int highScore = 0;
         private int score = 0;
+        private bool isPlaying = false;
         public Form1()
         {
             InitializeComponent();
-            SetupTimer();
             this.KeyPreview = true;
             this.KeyDown += PlayerController;
         }
@@ -35,18 +36,39 @@ namespace FlappyBird
         {
             if (Bird.Bounds.IntersectsWith(pipeDown.Bounds) || Bird.Bounds.IntersectsWith(pipeUp.Bounds) || Bird.Top < 0 || Bird.Bottom > this.ClientSize.Height)
             {
-                Debug.WriteLine("Collision detected!");
+                timer.Stop();
+                score = 0;
+                isPlaying = false;
+                pipeUp.Left = this.Width;
+                pipeDown.Left = this.Width;
+                Bird.Left = 0;
+                MessageBox.Show("Game Over! Your score: " + score.ToString(), "Game Over", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (score > highScore)
+                {
+                    highScore = score;
+                    File.WriteAllText("highscore.txt", highScore.ToString());
+                }
             }
         }
         private void ScoreCalculation()
         {
-            score += (int)((timer.Interval / 20f));
+            if(pipeDown.Location.X + pipeDown.Width < Bird.Location.X && !pipeDown.Tag.Equals("scored"))
+            {
+                score++;
+                pipeDown.Tag = "scored";
+            }
             scoreText.Text = "Score: " + score.ToString();
         }
         private void PlayerController(object sender, KeyEventArgs e)
         {   
             if (e.KeyCode == Keys.Space)
             {
+                if(isPlaying == false)
+                {
+                    SetupTimer();
+                    isPlaying = true;
+                    pipeDown.Tag = "not scored";
+                }
                 velocity = -jumpHeight;
             }
         }
@@ -68,6 +90,7 @@ namespace FlappyBird
                 int gapTop = Random.Shared.Next(minGapTop, maxGapTop + 1);
                 pipeUp.Top = gapTop - pipeUp.Height;
                 pipeDown.Top = gapTop + margin;
+                pipeDown.Tag = "not scored";
             }
         }
         private void Timer_Tick(object sender, EventArgs e)
