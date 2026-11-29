@@ -31,6 +31,7 @@
             pipeDown = new PictureBox();
             pipeUp = new PictureBox();
             Bird = new PictureBox();
+            scoreText = new Label();
             ((System.ComponentModel.ISupportInitialize)pipeDown).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pipeUp).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Bird).BeginInit();
@@ -64,11 +65,21 @@
             Bird.TabIndex = 2;
             Bird.TabStop = false;
             // 
+            // scoreText
+            // 
+            scoreText.AutoSize = true;
+            scoreText.Location = new Point(12, 426);
+            scoreText.Name = "scoreText";
+            scoreText.Size = new Size(38, 15);
+            scoreText.TabIndex = 3;
+            scoreText.Text = "label1";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(scoreText);
             Controls.Add(Bird);
             Controls.Add(pipeUp);
             Controls.Add(pipeDown);
@@ -78,6 +89,7 @@
             ((System.ComponentModel.ISupportInitialize)pipeUp).EndInit();
             ((System.ComponentModel.ISupportInitialize)Bird).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -85,5 +97,6 @@
         private PictureBox pipeDown;
         private PictureBox pipeUp;
         private PictureBox Bird;
+        private Label scoreText;
     }
 }

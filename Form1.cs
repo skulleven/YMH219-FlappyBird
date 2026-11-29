@@ -10,6 +10,7 @@ namespace FlappyBird
         private const float gravity = 1f;
         private const int jumpHeight = 10;
         private int velocity = 0;
+        private int score = 0;
         public Form1()
         {
             InitializeComponent();
@@ -29,6 +30,18 @@ namespace FlappyBird
             velocity += (int)(gravity * (timer.Interval / 20f));
             Debug.WriteLine("Velocity: " + velocity);
             Bird.Top += (int)velocity;
+        }
+        private void Collision()
+        {
+            if (Bird.Bounds.IntersectsWith(pipeDown.Bounds) || Bird.Bounds.IntersectsWith(pipeUp.Bounds) || Bird.Top < 0 || Bird.Bottom > this.ClientSize.Height)
+            {
+                Debug.WriteLine("Collision detected!");
+            }
+        }
+        private void ScoreCalculation()
+        {
+            score += (int)((timer.Interval / 20f));
+            scoreText.Text = "Score: " + score.ToString();
         }
         private void PlayerController(object sender, KeyEventArgs e)
         {   
@@ -63,6 +76,8 @@ namespace FlappyBird
             pipeUp.Left -= 5; // Move the picture box to the left by 5 pixels
             ResetPipes();
             Gravity();
+            Collision();
+            ScoreCalculation();
             Debug.WriteLine("Velocity: " + velocity);
         }
     }
