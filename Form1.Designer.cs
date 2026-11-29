@@ -39,9 +39,9 @@
             // pipeDown
             // 
             pipeDown.Image = Properties.Resources.pipe_green;
-            pipeDown.Location = new Point(747, 240);
+            pipeDown.Location = new Point(747, 242);
             pipeDown.Name = "pipeDown";
-            pipeDown.Size = new Size(54, 347);
+            pipeDown.Size = new Size(54, 345);
             pipeDown.TabIndex = 0;
             pipeDown.TabStop = false;
             // 
@@ -49,9 +49,9 @@
             // 
             pipeUp.Image = Properties.Resources.pipe_green_top;
             pipeUp.InitialImage = Properties.Resources.pipe_green;
-            pipeUp.Location = new Point(747, -194);
+            pipeUp.Location = new Point(747, -192);
             pipeUp.Name = "pipeUp";
-            pipeUp.Size = new Size(53, 324);
+            pipeUp.Size = new Size(53, 322);
             pipeUp.TabIndex = 1;
             pipeUp.TabStop = false;
             // 
