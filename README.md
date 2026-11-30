@@ -5,9 +5,18 @@ Windows Forms ve C# kullanılarak yapılan basit bir Flappy Bird klonu.
 .NET 10 ve Windows Forms
 
 # Çalıştırma Adımları
-1- Repoyu klonlayın.
-2- "FlappyBird.slnx" dosyasını Visual Studio 2026 veya daha yeni bir sürümüyle açın.
-3- Projeyi Visual Studio üzerinden çalıştırın.
+1. **Projeyi klonlayın veya proje dizinine gidin:**
+   ```powershell
+   git clone https://github.com/skulleven/YMH219-FlappyBird.git
+   cd FlappyBird
+   ```
+2. **Uygulamayı derleyin ve çalıştırın:**
+   ```powershell
+   dotnet run
+   ```
+   Alternatif olarak `FlappyBird.slnx` dosyasını Visual Studio ile açıp uygulamayı başlatabilirsiniz.
+
+---
 
 audio ve sprites klasörü solution dosyasıyla aynı yerde olduğundan emin olun.
 
